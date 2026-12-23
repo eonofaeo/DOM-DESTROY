@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DESOLATE ONLINE</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="mode-landing">
+  <!-- Background Hero Scene (Landing) -->
+  <div class="hero-backdrop" aria-hidden="true">
+    <img src="/assets/hero-bg.png" alt="" class="hero-bg-img">
+    <div class="hero-scrim"></div>
+    <canvas id="ambient-canvas" class="ambient-canvas"></canvas>
+  </div>
+
+  <!-- Top Minimal Chrome -->
+  <header class="topbar" id="topbar">
+    <button type="button" class="brand" id="brand-home" title="Return to Launchpad">
+      <span class="brand-dot"></span>
+      <span class="brand-text">DESOLATE <span class="brand-sub">ONLINE</span></span>
+    </button>
+
+    <!-- Docked Compact Search Bar (Arena Mode) -->
+    <form class="arena-url-form" id="arena-url-form" autocomplete="off">
+      <div class="arena-url-wrap">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="arena-url-input" type="text" placeholder="Enter website name or URL" spellcheck="false">
+        <button type="submit" class="arena-go-btn" title="Open Target">Breach</button>
+      </div>
+    </form>
+
+    <div class="topbar-right">
+      <div class="arena-telemetry" id="arena-telemetry">
+        <div class="metric">
+          <span class="metric-label">Integrity</span>
+          <span class="metric-val" id="hud-integrity">100%</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Strikes</span>
+          <span class="metric-val" id="hud-strikes">0</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Combo</span>
+          <span class="metric-val accent-text" id="hud-combo">0x</span>
+        </div>
+      </div>
+
+      <div class="arena-actions" id="arena-actions">
+        <button type="button" class="tool-btn active" id="btn-combat-mode" title="Toggle Combat vs Browse Mode (Tab)">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg>
+          <span id="combat-mode-label">Combat</span>
+        </button>
+        <button type="button" class="tool-btn" id="btn-auto-rampage" title="Toggle Autonomous Character Rampage (A)">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span>Auto</span>
+        </button>
+        <button type="button" class="tool-btn" id="btn-reset-page" title="Restore Website (R)">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Restore</span>
+        </button>
+      </div>
+
+      <div class="landing-status" id="landing-status">
+        <span class="status-pill"><span class="live-dot"></span>Proxy Ready</span>
+        <span class="kbd-hint"><kbd>1</kbd>-<kbd>4</kbd> Operative</span>
+        <span class="kbd-hint"><kbd>Q</kbd> <kbd>E</kbd> Skills</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- LANDING LAUNCHPAD VIEW -->
+  <main class="launchpad" id="launchpad">
+    <section class="hero-content">
+      <div class="hero-eyebrow">Live Website Demolition Protocol</div>
+      <h1 class="hero-title">Enter any website.<br>Tear it apart live.</h1>
+      <p class="hero-desc">Open a live web page inside the containment frame and deploy animated fantasy-cyberpunk operatives to shoot, slash, and shatter the DOM in real time.</p>
+
+      <!-- Reference-Inspired Minimal Floating Command Bar -->
+      <div class="command-shell">
+        <form class="command-row" id="landing-search-form" autocomplete="off">
+          <button type="button" class="cmd-side-btn" id="btn-quick-targets" title="Choose Target Preset">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9m9 9H3m9 9a9 9 0 0 1-9-9m9 9c1.66 0 3-4.03 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4.03-3-9s1.34-9 3-9"/></svg>
+          </button>
+
+          <div class="cmd-input-box">
+            <input
+              id="landing-url-input"
+              type="text"
+              placeholder="Enter website name or URL (e.g. wikipedia.org, example.com)"
+              spellcheck="false"
+              autofocus
+            >
+          </div>
+
+          <button type="submit" class="cmd-launch-btn" title="Open & Destroy Website">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          </button>
+        </form>
+
+        <!-- Quiet 5-Control Strip (Directly inspired by ref UI bar) -->
+        <div class="cmd-controls">
+          <button type="button" class="ctrl-item" id="ctrl-agent">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2a4 4 0 0 0-4 4v2H6a2 2 0 0 0-2 2v10h16V10a2 2 0 0 0-2-2h-2V6a4 4 0 0 0-4-4Z"/></svg>
+            <span>Agent: <strong id="ctrl-agent-name">Kairo</strong></span>
+          </button>
+          <button type="button" class="ctrl-item" id="ctrl-targets">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            <span>Presets</span>
+          </button>
+          <button type="button" class="ctrl-item" id="ctrl-mode">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span id="ctrl-mode-text">Live Proxy</span>
+          </button>
+          <button type="button" class="ctrl-item" id="ctrl-fx">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v3m0 12v3M3 12h3m12 0h3m-2.6-6.4-2.1 2.1M8.7 15.3l-2.1 2.1m0-12.8 2.1 2.1m6.6 6.6 2.1 2.1"/></svg>
+            <span>FX: <strong id="ctrl-fx-level">Overkill</strong></span>
+          </button>
+          <button type="button" class="ctrl-item" id="ctrl-audio">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <span>SFX: <strong id="ctrl-audio-state">On</strong></span>
+          </button>
+        </div>
+
+        <!-- Quick Target Presets Drawer -->
+        <div class="preset-drawer" id="preset-drawer">
+          <div class="preset-group">
+            <span class="preset-label">Live Web</span>
+            <button type="button" class="preset-chip" data-url="example.com">example.com</button>
+            <button type="button" class="preset-chip" data-url="en.wikipedia.org">en.wikipedia.org</button>
+            <button type="button" class="preset-chip" data-url="news.ycombinator.com">news.ycombinator.com</button>
+            <button type="button" class="preset-chip" data-url="github.com">github.com</button>
+          </div>
+          <div class="preset-group">
+            <span class="preset-label">Local Arenas</span>
+            <button type="button" class="preset-chip local" data-url="nexus">Nexus Grid News</button>
+            <button type="button" class="preset-chip local" data-url="kuro">Kuro Telemetry</button>
+            <button type="button" class="preset-chip local" data-url="synth">Synth Market</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Operative Roster Preview -->
+      <div class="roster-grid" id="landing-roster">
+        <button type="button" class="roster-card active" data-char="kairo">
+          <div class="roster-thumb"><img src="/assets/sprites/kairo-idle.png" alt="Kairo"></div>
+          <div class="roster-info">
+            <div class="roster-name">Kairo</div>
+            <div class="roster-role">Void Gunslinger · Dual Revolvers &amp; Railgun</div>
+          </div>
+          <span class="roster-key">1</span>
+        </button>
+
+        <button type="button" class="roster-card" data-char="nyx">
+          <div class="roster-thumb"><img src="/assets/sprites/nyx-idle.png" alt="Nyx"></div>
+          <div class="roster-info">
+            <div class="roster-name">Nyx</div>
+            <div class="roster-role">Arcane Cyber-Mage · Singularity &amp; Meteors</div>
+          </div>
+          <span class="roster-key">2</span>
+        </button>
+
+        <button type="button" class="roster-card" data-char="raze">
+          <div class="roster-thumb"><img src="/assets/sprites/raze-idle.png" alt="Raze"></div>
+          <div class="roster-info">
+            <div class="roster-name">Raze</div>
+            <div class="roster-role">Mecha-Blade Ronin · Dash Slash &amp; Judgement Cut</div>
+          </div>
+          <span class="roster-key">3</span>
+        </button>
+
+        <button type="button" class="roster-card" data-char="valkyrie">
+          <div class="roster-thumb"><img src="/assets/sprites/valkyrie-idle.png" alt="Valkyrie-09"></div>
+          <div class="roster-info">
+            <div class="roster-name">Valkyrie-09</div>
+            <div class="roster-role">Heavy Artillery · Dragonfire &amp; Desolation Core</div>
+          </div>
+          <span class="roster-key">4</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- LIVE DESTRUCTION ARENA VIEW -->
+  <section class="arena" id="arena" aria-hidden="true">
+    <div class="arena-viewport" id="arena-viewport">
+      <!-- Live Proxied Website -->
+      <iframe id="target-frame" class="target-frame" title="Target Website"></iframe>
+
+      <!-- Loading Curtain -->
+      <div class="breach-loader" id="breach-loader">
+        <div class="loader-ring"></div>
+        <div class="loader-text">Breaching target <span id="loader-target-name">...</span></div>
+      </div>
+
+      <!-- Persistent Destruction + Projectile + Character Canvas -->
+      <canvas id="fx-canvas" class="fx-canvas"></canvas>
+
+      <!-- Live Animated Character Sprite Layer -->
+      <div class="character-stage" id="character-stage">
+        <div class="char-shadow" id="char-shadow"></div>
+        <div class="char-aura" id="char-aura"></div>
+        <img id="char-sprite" class="char-sprite" src="/assets/sprites/kairo-idle.png" alt="Active Operative">
+      </div>
+
+      <!-- Custom Crosshair Reticle -->
+      <div class="reticle" id="reticle" aria-hidden="true">
+        <span class="reticle-ring"></span>
+        <span class="reticle-dot"></span>
+        <span class="reticle-tag" id="reticle-tag">FIRE</span>
+      </div>
+
+      <!-- Subtle Impact Flash Overlay -->
+      <div class="screen-flash" id="screen-flash"></div>
+    </div>
+
+    <!-- Bottom Tactical Loadout Dock -->
+    <footer class="loadout-dock" id="loadout-dock">
+      <div class="dock-chars" id="dock-chars">
+        <button type="button" class="dock-char active" data-char="kairo" title="Kairo (1)">
+          <img src="/assets/sprites/kairo-idle.png" alt="Kairo">
+          <span>Kairo</span>
+          <kbd>1</kbd>
+        </button>
+        <button type="button" class="dock-char" data-char="nyx" title="Nyx (2)">
+          <img src="/assets/sprites/nyx-idle.png" alt="Nyx">
+          <span>Nyx</span>
+          <kbd>2</kbd>
+        </button>
+        <button type="button" class="dock-char" data-char="raze" title="Raze (3)">
+          <img src="/assets/sprites/raze-idle.png" alt="Raze">
+          <span>Raze</span>
+          <kbd>3</kbd>
+        </button>
+        <button type="button" class="dock-char" data-char="valkyrie" title="Valkyrie-09 (4)">
+          <img src="/assets/sprites/valkyrie-idle.png" alt="Valkyrie-09">
+          <span>Valkyrie</span>
+          <kbd>4</kbd>
+        </button>
+      </div>
+
+      <div class="dock-divider"></div>
+
+      <div class="dock-abilities" id="dock-abilities">
+        <button type="button" class="ability-btn active" data-slot="primary" id="ab-primary">
+          <kbd>Click</kbd>
+          <span class="ab-name" id="ab-primary-name">Pulse Revolvers</span>
+        </button>
+        <button type="button" class="ability-btn" data-slot="skill1" id="ab-skill1">
+          <kbd>Q</kbd>
+          <span class="ab-name" id="ab-skill1-name">Railgun Piercer</span>
+          <span class="ab-cd" id="ab-skill1-cd"></span>
+        </button>
+        <button type="button" class="ability-btn" data-slot="skill2" id="ab-skill2">
+          <kbd>E</kbd>
+          <span class="ab-name" id="ab-skill2-name">Ricochet Barrage</span>
+          <span class="ab-cd" id="ab-skill2-cd"></span>
+        </button>
+      </div>
+
+      <div class="dock-divider"></div>
+
+      <div class="dock-meta">
+        <button type="button" class="dock-mini-btn" id="btn-clear-scars" title="Clear scorch marks only (C)">Clear FX</button>
+        <button type="button" class="dock-mini-btn" id="btn-dock-audio" title="Toggle Audio">SFX On</button>
+      </div>
+    </footer>
+  </section>
+
+  <script src="/app.js"></script>
+</body>
+</html>

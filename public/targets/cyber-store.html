@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Synth Market — Cybernetic Hardware Exchange</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#fafafa;color:#14171f;font-family:Inter,system-ui,sans-serif;padding:28px 36px}
+  header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+  .brand{font-size:18px;font-weight:700}
+  .banner{background:#14171f;color:#fff;border-radius:16px;padding:34px;margin-bottom:28px;display:flex;justify-content:space-between;align-items:center}
+  .banner h1{font-size:30px;margin-bottom:8px}
+  .banner p{color:#a1aab8;font-size:14px;max-width:520px}
+  .btn{background:#ff2a4b;color:#fff;border:none;padding:12px 20px;border-radius:10px;font-weight:600;font-size:13px;cursor:pointer}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .item{background:#fff;border:1px solid #e4e7ec;border-radius:14px;padding:20px}
+  .preview{height:120px;border-radius:10px;background:#eceff4;margin-bottom:14px;display:flex;align-items:center;justify-content:center;font-family:monospace;font-size:13px;color:#596375}
+  .item h3{font-size:16px;margin-bottom:4px}
+  .item p{font-size:13px;color:#626c7f;margin-bottom:14px}
+  .row{display:flex;justify-content:space-between;align-items:center}
+  .price{font-weight:700;font-size:16px}
+  .buy{background:#14171f;color:#fff;border:none;padding:8px 14px;border-radius:8px;font-size:12px;cursor:pointer}
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand">SYNTH MARKET</div>
+    <div>Catalog · Firmware · Cart (2)</div>
+  </header>
+  <section class="banner">
+    <div>
+      <h1>MK-IV Tactical Optics Drop</h1>
+      <p>Low-light thermal overlays, ballistic rangefinder HUD, and encrypted neural bus ready for immediate dispatch.</p>
+    </div>
+    <button class="btn">Inspect Loadout</button>
+  </section>
+  <section class="grid">
+    <div class="item">
+      <div class="preview">[ OPTIC-07 // HUD ]</div>
+      <h3>Kestrel Eye Visor</h3>
+      <p>120Hz retinal projection with zero-glare sapphire lens coating.</p>
+      <div class="row"><span class="price">$1,240</span><button class="buy">Add Module</button></div>
+    </div>
+    <div class="item">
+      <div class="preview">[ KINETIC // RAIL ]</div>
+      <h3>Pulse Stabilizer Grip</h3>
+      <p>Active gyroscopic recoil dampening for heavy sidearms.</p>
+      <div class="row"><span class="price">$890</span><button class="buy">Add Module</button></div>
+    </div>
+    <div class="item">
+      <div class="preview">[ CHASSIS // ARMOR ]</div>
+      <h3>Carbon Weave Mantle</h3>
+      <p>Featherweight ballistic weave with modular magnetic holsters.</p>
+      <div class="row"><span class="price">$2,150</span><button class="buy">Add Module</button></div>
+    </div>
+  </section>
+  <script src="/desolate-bridge.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Grid — Daily Tech & Orbital Dispatch</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#f5f6f8;color:#11141a;font-family:Inter,system-ui,sans-serif;line-height:1.55}
+  header{background:#ffffff;border-bottom:1px solid #e2e5ea;padding:16px 32px;display:flex;align-items:center;justify-content:space-between}
+  .brand{font-weight:700;font-size:18px;letter-spacing:-0.02em}
+  nav{display:flex;gap:20px;font-size:14px;color:#525b6c}
+  main{max-width:1120px;margin:0 auto;padding:32px}
+  .hero{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;margin-bottom:32px}
+  .lead{background:#ffffff;border:1px solid #e2e5ea;border-radius:14px;padding:28px}
+  .tag{display:inline-block;font-size:11px;font-weight:600;color:#d92648;background:#fff0f3;padding:4px 10px;border-radius:6px;margin-bottom:12px}
+  .lead h1{font-size:32px;line-height:1.18;letter-spacing:-0.025em;margin-bottom:12px}
+  .lead p{color:#525b6c;font-size:15px;margin-bottom:20px}
+  .cta{display:inline-block;background:#11141a;color:#fff;padding:10px 18px;border-radius:8px;font-size:13px;font-weight:500;text-decoration:none}
+  .sidebar{display:flex;flex-direction:column;gap:12px}
+  .brief{background:#ffffff;border:1px solid #e2e5ea;border-radius:12px;padding:16px}
+  .brief h3{font-size:15px;margin-bottom:4px}
+  .brief p{font-size:13px;color:#5c6678}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:#ffffff;border:1px solid #e2e5ea;border-radius:12px;padding:20px}
+  .thumb{height:110px;border-radius:8px;background:linear-gradient(135deg,#181c24,#2e3545);margin-bottom:14px;display:flex;align-items:flex-end;padding:12px;color:#cfd6e3;font-family:monospace;font-size:12px}
+  .card h2{font-size:17px;margin-bottom:6px}
+  .card p{font-size:13px;color:#5c6678;margin-bottom:14px}
+  .meta{font-size:12px;color:#8690a2;display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand">NEXUS GRID</div>
+    <nav>
+      <span>World</span>
+      <span>Orbital</span>
+      <span>Compute</span>
+      <span>Markets</span>
+      <span>Archive</span>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <article class="lead">
+        <span class="tag">BREAKING DISPATCH</span>
+        <h1>Neo-Tokyo Sector 7 Opens Autonomous Fiber Ring Above Pacific Trench</h1>
+        <p>Subsea optical relays now carry 480 terabits per second between coastal data vaults, cutting inter-continental inference latency below nine milliseconds.</p>
+        <a class="cta" href="#report">Read Full Technical Brief</a>
+      </article>
+      <aside class="sidebar">
+        <div class="brief">
+          <h3>Grid Stability Report</h3>
+          <p>Reactor output across northern substations holds at 99.4% nominal load through winter peak.</p>
+        </div>
+        <div class="brief">
+          <h3>Silicon Spot Index</h3>
+          <p>Photonic wafer contracts close 4.2% higher ahead of Q1 foundry allocations.</p>
+        </div>
+        <div class="brief">
+          <h3>Orbit Debris Advisory</h3>
+          <p>Low-earth laser sweepers cleared 310 micro-fragments above equatorial corridor.</p>
+        </div>
+      </aside>
+    </section>
+    <section class="grid">
+      <article class="card">
+        <div class="thumb">NODE // 01-ALPHA</div>
+        <h2>Solid-State Batteries Reach 620 Wh/kg in Commercial Flight Trials</h2>
+        <p>Regional courier drones completed 900-kilometer cargo hops without thermal throttling.</p>
+        <div class="meta"><span>4 min read</span><span>Hardware</span></div>
+      </article>
+      <article class="card">
+        <div class="thumb">NODE // 02-BETA</div>
+        <h2>Open Kernel Patch Eliminates Cold-Boot Latency on Edge Clusters</h2>
+        <p>Minimalist micro-hypervisors now spin up isolated workloads in under 14 milliseconds.</p>
+        <div class="meta"><span>6 min read</span><span>Systems</span></div>
+      </article>
+      <article class="card">
+        <div class="thumb">NODE // 03-GAMMA</div>
+        <h2>Zero-Knowledge Identity Tokens Replace Legacy Password Vaults</h2>
+        <p>Cryptographic hardware keys cut credential phishing incidents by 91% across test banks.</p>
+        <div class="meta"><span>5 min read</span><span>Security</span></div>
+      </article>
+    </section>
+  </main>
+  <script src="/desolate-bridge.js"></script>
+</body>
+</html>

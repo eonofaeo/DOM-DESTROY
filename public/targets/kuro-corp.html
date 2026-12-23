@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kuro Systems — Infrastructure Telemetry</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0f1218;color:#e9edf5;font-family:Inter,system-ui,sans-serif;padding:28px 36px}
+  .top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:18px;margin-bottom:28px}
+  .logo{font-weight:600;font-size:17px;letter-spacing:0.04em}
+  .status{font-family:monospace;font-size:12px;color:#34d399;background:rgba(52,211,153,0.1);padding:6px 12px;border-radius:8px;border:1px solid rgba(52,211,153,0.25)}
+  h1{font-size:26px;font-weight:600;margin-bottom:20px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+  .stat{background:#161b24;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:18px}
+  .stat label{display:block;font-size:12px;color:#8b95a8;margin-bottom:8px}
+  .stat .val{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
+  .stat .delta{font-size:12px;color:#34d399;margin-top:4px}
+  .panels{display:grid;grid-template-columns:1.6fr 1fr;gap:20px}
+  .panel{background:#161b24;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:22px}
+  .panel h2{font-size:15px;margin-bottom:16px;color:#cfd6e4}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid rgba(255,255,255,0.06)}
+  th{color:#8b95a8;font-weight:500}
+  .bars{display:flex;flex-direction:column;gap:14px}
+  .bar-row{display:flex;flex-direction:column;gap:6px;font-size:13px}
+  .track{height:8px;background:#232a38;border-radius:4px;overflow:hidden}
+  .fill{height:100%;background:#38bdf8;border-radius:4px}
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="logo">KURO SYSTEMS // CORE</div>
+    <div class="status">ALL CLUSTERS ONLINE</div>
+  </div>
+  <h1>Regional Compute Telemetry</h1>
+  <section class="stats">
+    <div class="stat"><label>Active Nodes</label><div class="val">1,482</div><div class="delta">+18 vs yesterday</div></div>
+    <div class="stat"><label>Throughput</label><div class="val">94.6 GB/s</div><div class="delta">+6.2% peak</div></div>
+    <div class="stat"><label>Median Latency</label><div class="val">11.4 ms</div><div class="delta">Optimal range</div></div>
+    <div class="stat"><label>Firewall Blocks</label><div class="val">42,910</div><div class="delta">0 breaches</div></div>
+  </section>
+  <section class="panels">
+    <div class="panel">
+      <h2>Shard Deployment Ledger</h2>
+      <table>
+        <thead><tr><th>Cluster</th><th>Region</th><th>Load</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>kuro-edge-01</td><td>Tokyo</td><td>64%</td><td>Nominal</td></tr>
+          <tr><td>kuro-edge-02</td><td>Frankfurt</td><td>71%</td><td>Nominal</td></tr>
+          <tr><td>kuro-core-09</td><td>Virginia</td><td>58%</td><td>Nominal</td></tr>
+          <tr><td>kuro-vault-04</td><td>Zurich</td><td>42%</td><td>Sealed</td></tr>
+          <tr><td>kuro-relay-07</td><td>Singapore</td><td>83%</td><td>Elevated</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <h2>Subsystem Utilization</h2>
+      <div class="bars">
+        <div class="bar-row"><span>Neural Inference Array — 78%</span><div class="track"><div class="fill" style="width:78%"></div></div></div>
+        <div class="bar-row"><span>Cold Archive I/O — 46%</span><div class="track"><div class="fill" style="width:46%"></div></div></div>
+        <div class="bar-row"><span>Packet Inspection — 63%</span><div class="track"><div class="fill" style="width:63%"></div></div></div>
+        <div class="bar-row"><span>Thermal Loop — 39%</span><div class="track"><div class="fill" style="width:39%"></div></div></div>
+      </div>
+    </div>
+  </section>
+  <script src="/desolate-bridge.js"></script>
+</body>
+</html>

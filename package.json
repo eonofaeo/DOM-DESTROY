@@ -1,0 +1,10 @@
+{
+  "name": "desolate-online",
+  "version": "1.0.0",
+  "description": "DESOLATE ONLINE — Minimalistic Cyberpunk Live Website Destruction Arena",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  }
+}
